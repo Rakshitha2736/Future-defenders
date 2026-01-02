@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-image: url('begin.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            background-size: contain; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-position: center; 
+            overflow: hidden; 
+        }
+
+        form {
+            text-align: left;
+            font-size: 36px; 
+            color: darkolivegreen; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .radio-group label {
+            margin-left: 10px;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5); 
+            vertical-align: middle; 
+        }
+
+        input[type="submit"] {
+            font-size: 20px; 
+            padding: 8px 16px; 
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        
+        function handleSubmit(event) {
+            
+            event.preventDefault();
+
+            
+            const yesRadio = document.getElementById('yes');
+            const noRadio = document.getElementById('no');
+
+            
+            if (yesRadio.checked) {
+                
+                window.location.href = 'teena.html'; 
+            } else if (noRadio.checked) {
+                window.location.href = 'no_page.html'; 
+            } else {
+                alert('Please select an option before submitting!');
+            }
+        }
+    </script>
+</head>
+<body>
+    
+    <audio autoplay loop>
+        <source src="bgm.mp3" type="audio/mpeg"> 
+        Your browser does not support the audio element.
+    </audio>
+
+    <form onsubmit="handleSubmit(event);">
+        <p>Are you ready to begin:</p>
+        <div class="radio-group">
+            <input type="radio" id="yes" name="response" value="30">
+            <label for="yes">Yes</label>
+        </div>
+        <div class="radio-group">
+            <input type="radio" id="no" name="response" value="60">
+            <label for="no">No</label>
+        </div>
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

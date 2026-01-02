@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Helpline 1098 Quiz for Kids</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #87CEEB, #ffffff); /* Sky Blue to White gradient */
+            font-family: 'Fredoka One', sans-serif;
+            color: #333;
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .quiz-container {
+            border: 3px solid #4682B4; /* Steel Blue border */
+            padding: 20px;
+            border-radius: 20px;
+            background-color: #ffffff;
+            max-width: 600px;
+            margin: auto;
+            display: none;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .question {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #4682B4; /* Steel Blue color */
+        }
+
+        .options button {
+            transition: transform 0.2s ease;
+            font-size: 1.2rem;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: none;
+            background-color: #B0E0E6; /* Powder Blue color */
+            color: #333;
+        }
+
+        .options button:hover {
+            transform: scale(1.1);
+            background-color: #ADD8E6; /* Light Blue on hover */
+        }
+
+        .correct {
+            background-color: #28a745 !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: #dc3545 !important;
+            color: white;
+        }
+
+        .law-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .gavel {
+            color: #4682B4;
+        }
+
+        .scales {
+            color: #28a745;
+        }
+
+        .book {
+            color: #ffc107;
+        }
+
+        .handcuffs {
+            color: #6f42c1;
+        }
+
+        #score-container {
+            display: none;
+            text-align: center;
+            font-size: 1.5rem;
+            padding: 20px;
+        }
+
+        .btn-primary {
+            background-color: #4682B4; /* Steel Blue button */
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #B0E0E6;
+        }
+
+        .progress {
+            height: 25px;
+        }
+
+        .progress-bar {
+            background-color: #4682B4;
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            color: #4682B4;
+            margin-bottom: 20px;
+        }
+
+        .lead {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center mt-5">
+    <h1 class="mb-4">Child Helpline 1098 Quiz</h1>
+    <p class="lead">Test your knowledge about Child Helpline 1098 and learn when to call for help!</p>
+
+    <div class="progress mb-4">
+        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+
+    <div id="quiz-container" class="quiz-container mt-4">
+        <div id="question" class="question"></div>
+        <div id="options" class="options d-flex flex-column"></div>
+        <button id="next-btn" class="btn btn-primary mt-4" onclick="nextQuestion()">Next Question</button>
+    </div>
+
+    <div id="score-container" class="mt-4">
+        <h3 id="score" class="score"></h3>
+        <button class="btn btn-success mt-3" onclick="restartQuiz()">Play Again</button>
+        <a href="childhelpline.html" class="btn btn-secondary mt-3">Back</a> <!-- Back button added here -->
+    </div>
+
+    <div id="timer" class="timer">Time Left: <span id="time-left">60</span> seconds</div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "What is the Child Helpline number in India?",
+            options: ["100", "1098", "101", "112"],
+            answer: 1
+        },
+        {
+            question: "When should you call Child Helpline 1098?",
+            options: ["If you are lost", "If you see a crime happening", "If a child is in danger", "All of the above"],
+            answer: 3
+        },
+        {
+            question: "What can you report by calling Child Helpline 1098?",
+            options: ["Child abuse", "Child labor", "Missing children", "All of the above"],
+            answer: 3
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let timer;
+    let timeLeft = 60;
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("score-container").style.display = "none";
+        document.getElementById("quiz-container").style.display = "block";
+        document.getElementById("progress-bar").style.width = "0%";
+        document.getElementById("timer").style.display = "block";
+        showQuestion();
+        startTimer();
+    }
+
+    function showQuestion() {
+        const questionContainer = document.getElementById("question");
+        const optionsContainer = document.getElementById("options");
+
+        questionContainer.innerHTML = questions[currentQuestionIndex].question;
+        optionsContainer.innerHTML = "";
+
+        questions[currentQuestionIndex].options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.classList.add("btn", "btn-outline-primary", "mb-2");
+            button.innerHTML = getIcon(index) + " " + option;
+            button.onclick = () => selectAnswer(index);
+            optionsContainer.appendChild(button);
+        });
+
+        updateProgress();
+    }
+
+    function getIcon(index) {
+        if (index === 0) return '<i class="law-icon gavel">&#128204;</i>';
+        if (index === 1) return '<i class="law-icon scales">&#9876;</i>';
+        if (index === 2) return '<i class="law-icon book">&#128214;</i>';
+        if (index === 3) return '<i class="law-icon handcuffs">&#128299;</i>';
+    }
+
+    function selectAnswer(selectedIndex) {
+        const options = document.querySelectorAll(".options button");
+        options.forEach((button, index) => {
+            if (index === questions[currentQuestionIndex].answer) {
+                button.classList.add("correct");
+            } else if (index === selectedIndex) {
+                button.classList.add("incorrect");
+            }
+            button.disabled = true;
+        });
+
+        if (selectedIndex === questions[currentQuestionIndex].answer) {
+            score++;
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            showQuestion();
+        } else {
+            endQuiz();
+        }
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById("progress-bar");
+        const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+        progressBar.style.width = progress + "%";
+    }
+
+    function startTimer() {
+        timer = setInterval(function() {
+            timeLeft--;
+            document.getElementById("time-left").innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                endQuiz();
+            }
+        }, 1000);
+    }
+
+    function endQuiz() {
+        document.getElementById("quiz-container").style.display = "none";
+        document.getElementById("timer").style.display = "none";
+        const scoreContainer = document.getElementById("score-container");
+        scoreContainer.style.display = "block";
+        document.getElementById("score").innerText = You scored ${score} out of ${questions.length}!;
+    }
+
+    function restartQuiz() {
+        startQuiz();
+    }
+
+    startQuiz();
+</script>
+
+</body>
+</html>
